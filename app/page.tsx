@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { SCIENCE_AGENTS, AGENT_STATS, AGENT_GROUPS } from '@/lib/science-agents';
 
 const DOMAIN_COLORS = {
@@ -23,14 +24,23 @@ export default function Home() {
       {/* Header */}
       <header className="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-6 py-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl">
-              🔬
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl">
+                🔬
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-white">Science Copilot</h1>
+                <p className="text-sm text-slate-400">AI-Powered Learning Across Science Domains</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-2xl font-bold text-white">Science Copilot</h1>
-              <p className="text-sm text-slate-400">AI-Powered Learning Across Science Domains</p>
-            </div>
+            <Link
+              href="/academy"
+              className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold rounded-lg transition-colors flex items-center gap-2"
+            >
+              📚
+              <span>Learning Academy</span>
+            </Link>
           </div>
 
           {/* Stats */}
@@ -148,6 +158,13 @@ export default function Home() {
                         {/* Expanded Details */}
                         {expandedAgent === agent.id && (
                           <div className="mt-4 pt-4 border-t border-slate-700 space-y-3 text-sm">
+                            {/* Academy Link */}
+                            <Link
+                              href={`/academy/${agent.id}`}
+                              className={`block px-4 py-2 rounded-lg font-medium text-center transition-all ${colors.badge} border ${colors.border} hover:brightness-125`}
+                            >
+                              📚 Learn in Academy ↗
+                            </Link>
                             <div>
                               <p className="text-slate-400 font-semibold mb-1">Learning Level:</p>
                               <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${
