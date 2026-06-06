@@ -247,3 +247,4 @@ For issues, questions, or suggestions:
 ---
 
 **Science Copilot** — Making science learning intelligent, interactive, and accessible! 🔬📚
+"# science-copilot" 
